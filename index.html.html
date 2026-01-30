@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FX Trading Vision | Laurent Billionaire Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-card: #0f0f0f;
+            --gold: #c5a059;
+            --gold-soft: #e0b976;
+            --text-white: #ffffff;
+            --text-dim: #888888;
+            --white-sec: #f4f4f4; /* For that specific original white comparison section */
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Initial Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: var(--bg-deep); 
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* Animation Classes */
+        .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Typography & Buttons */
+        h1, h2, h3 { text-transform: uppercase; letter-spacing: 1px; }
+        .serif { font-family: 'Playfair Display', serif; font-style: italic; text-transform: none; }
+        .btn-gold { 
+            background: var(--gold); color: #000; padding: 14px 28px; 
+            text-decoration: none; font-weight: 900; font-size: 12px;
+            border-radius: 4px; display: inline-block; transition: var(--transition);
+        }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); }
+
+        /* Section 1: Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: rgba(5,5,5,0.95);
+            position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid rgba(197,160,89,0.1);
+        }
+        .logo { font-weight: 900; font-size: 1.2rem; letter-spacing: 2px; }
+        .logo span { color: var(--gold); }
+
+        /* Section 2: Hero */
+        .hero { padding: 180px 20px 80px; text-align: center; }
+        .hero h1 { font-size: clamp(30px, 5vw, 55px); margin-bottom: 10px; }
+        .hero-sub { color: var(--gold); font-weight: 700; margin-bottom: 40px; }
+        .main-video-wrapper { 
+            max-width: 900px; margin: 0 auto; border: 2px solid var(--gold); 
+            border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; background: #000;
+        }
+
+        /* Section 3: Success Stories Grid (The 5x3 Grid) */
+        .content-wrap { padding: 80px 8%; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2rem; }
+        
+        .video-grid { 
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; 
+        }
+        .video-thumb { 
+            aspect-ratio: 16/9; background: var(--bg-card); border: 1px solid #222; 
+            display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        .video-thumb:hover { border-color: var(--gold); }
+        .play-icon { color: var(--gold); font-size: 2rem; cursor: pointer; }
+
+        /* Section 4: Client Testimonials (4-card horizontal) */
+        .testimonial-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .test-card { background: var(--bg-card); border-bottom: 4px solid var(--gold); height: 350px; }
+
+        /* Section 5: "Who Exactly Are We" Split Section */
+        .split-sec { display: flex; align-items: center; gap: 60px; padding: 100px 8%; }
+        .split-img { flex: 1; border: 1px solid var(--gold); padding: 10px; }
+        .split-img img { width: 100%; display: block; filter: grayscale(1); }
+        .split-text { flex: 1; }
+
+        /* Section 6: Internal Results Scroll */
+        .results-bar { 
+            display: flex; overflow-x: auto; gap: 20px; padding: 40px 0; 
+            scrollbar-width: none;
+        }
+        .result-item { 
+            min-width: 300px; background: #111; padding: 20px; border-left: 5px solid var(--gold); 
+        }
+
+        /* Section 7: Why Us Comparison (White Background Section) */
+        .white-sec { background: var(--text-white); color: #000; padding: 100px 8%; display: flex; gap: 30px; }
+        .comp-box { flex: 1; padding: 40px; border-radius: 10px; }
+        .comp-box.dark { background: var(--bg-deep); color: #fff; }
+        .comp-box.light { background: #f9f9f9; border: 1px solid #ddd; }
+        .status-up { color: #2ecc71; font-weight: bold; }
+        .status-down { color: #e74c3c; font-weight: bold; }
+
+        /* Section 8: 3-Step Grid */
+        .steps-grid { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: #222;
+        }
+        .step-tile { background: var(--bg-deep); padding: 60px; display: flex; gap: 30px; border: 0.5px solid #222;}
+        .step-tile:nth-child(even) { background: #0a0a0a; }
+        .step-tile .num { color: var(--gold); font-size: 3rem; font-weight: 900; line-height: 1; }
+
+        /* Section 9: Instagram-Style Grid */
+        .insta-grid { 
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; 
+        }
+        .insta-item { aspect-ratio: 1/1; background: #222; overflow: hidden; }
+        .insta-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: var(--transition); }
+        .insta-item:hover img { filter: brightness(1); transform: scale(1.05); }
+
+        /* Section 10: FAQ Accordion */
+        .faq-wrap { max-width: 900px; margin: 0 auto; }
+        .faq-item { border-bottom: 1px solid #222; padding: 20px 0; cursor: pointer; }
+        .faq-q { display: flex; justify-content: space-between; font-weight: 700; }
+        .faq-a { max-height: 0; overflow: hidden; transition: var(--transition); color: var(--text-dim); padding-top: 10px; }
+
+        /* Section 11: Footer */
+        footer { background: #000; padding: 80px 8% 40px; border-top: 1px solid #111; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 2fr; gap: 40px; }
+        .footer-col h4 { color: var(--gold); margin-bottom: 25px; font-size: 0.9rem; }
+        .footer-col p, .footer-col li { color: var(--text-dim); font-size: 0.8rem; list-style: none; margin-bottom: 12px; }
+
+        /* Mobile */
+        @media (max-width: 992px) {
+            .video-grid, .testimonial-grid, .split-sec, .white-sec, .steps-grid, .insta-grid, .footer-grid {
+                grid-template-columns: 1fr; flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">FXTRADING<span>VISION</span></div>
+        <div class="btn-wrap">
+            <a href="#" class="btn-gold">JOIN TELEGRAM CHANNEL</a>
+        </div>
+    </nav>
+
+    <header class="hero reveal">
+        <h1>Become a Real Day Trader by <br><span class="serif">Copying Professionals</span></h1>
+        <p class="hero-sub">ENJOY ALL OUR SERVICES 100% FREE OF CHARGE</p>
+        <div class="main-video-wrapper">
+            </div>
+    </header>
+
+    <section class="content-wrap">
+        <div class="section-header reveal">
+            <h2>Success Stories <span class="gold-text">From Members</span></h2>
+        </div>
+        <div class="video-grid">
+            <div class="video-thumb reveal"><div class="play-icon">▶</div></div>
+            <div class="video-thumb reveal"><div class="play-icon">▶</div></div>
+            <div class="video-thumb reveal"><div class="play-icon">▶</div></div>
+            <div class="video-thumb reveal"><div class="play-icon">▶</div></div>
+            <div class="video-thumb reveal"><div class="play-icon">▶</div></div>
+            <div class="video-thumb reveal"><div class="play-icon">▶</div></div>
+        </div>
+    </section>
+
+    <section class="content-wrap">
+        <div class="section-header reveal">
+            <h2>What Our Clients <span class="gold-text">Say About Us</span></h2>
+        </div>
+        <div class="testimonial-grid">
+            <div class="test-card reveal"></div>
+            <div class="test-card reveal"></div>
+            <div class="test-card reveal"></div>
+            <div class="test-card reveal"></div>
+        </div>
+    </section>
+
+    <section class="split-sec reveal">
+        <div class="split-img">
+            <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&q=80&w=800" alt="Trading">
+        </div>
+        <div class="split-text">
+            <h2 class="serif">The Billionaire Mindset</h2>
+            <h2 style="margin-bottom:20px">Elite Signal Mastery</h2>
+            <p style="color:var(--text-dim); margin-bottom:30px">We provide institutional-grade signals daily. Join 210,000+ traders already profiting from our network.</p>
+            <a href="#" class="btn-gold">GET STARTED NOW</a>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="results-bar">
+            <div class="result-item"><strong>EUR/USD</strong><br><span style="color:#2ecc71">+85 Pips</span></div>
+            <div class="result-item"><strong>XAU/USD</strong><br><span style="color:#2ecc71">+120 Pips</span></div>
+            <div class="result-item"><strong>GBP/JPY</strong><br><span style="color:#2ecc71">+65 Pips</span></div>
+            <div class="result-item"><strong>BTC/USD</strong><br><span style="color:#2ecc71">+240 Pips</span></div>
+            <div class="result-item"><strong>AUD/USD</strong><br><span style="color:#2ecc71">+40 Pips</span></div>
+        </div>
+    </section>
+
+    <section class="white-sec reveal">
+        <div class="comp-box dark">
+            <h3 style="color:var(--gold); margin-bottom:20px">FX TRADING VISION</h3>
+            <p>✓ Professional Daily Mentorship</p>
+            <p>✓ 85% Verified Win Rate</p>
+            <p>✓ No Hidden Fees or Subscriptions</p>
+            <p class="status-up" style="margin-top:20px">▲ PROFITABLE GROWTH</p>
+        </div>
+        <div class="comp-box light">
+            <h3>OTHER CHANNELS</h3>
+            <p>✗ Fake "Expert" Analysis</p>
+            <p>✗ High Monthly Costs</p>
+            <p>✗ Gambling Risk Management</p>
+            <p class="status-down" style="margin-top:20px">▼ CAPITAL LOSS</p>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="steps-grid">
+            <div class="step-tile">
+                <div class="num">01</div>
+                <div><h4>JOIN THE CHANNEL</h4><p>Get instant access to our private Telegram circle.</p></div>
+            </div>
+            <div class="step-tile">
+                <div class="num">02</div>
+                <div><h4>COPY THE TRADE</h4><p>Follow exact Entry, TP, and SL instructions.</p></div>
+            </div>
+            <div class="step-tile">
+                <div class="num">03</div>
+                <div><h4>ENJOY RESULTS</h4><p>Watch your account grow with institutional logic.</p></div>
+            </div>
+            <div class="step-tile">
+                <div class="num">04</div>
+                <div><h4>RETIRE EARLY</h4><p>Scale your lifestyle alongside the elite.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-wrap reveal">
+        <div class="insta-grid">
+            <div class="insta-item"></div>
+            <div class="insta-item"></div>
+            <div class="insta-item"></div>
+            <div class="insta-item"></div>
+            <div class="insta-item"></div>
+            <div class="insta-item"></div>
+            <div class="insta-item"></div>
+            <div class="insta-item"></div>
+        </div>
+    </section>
+
+    <section class="content-wrap reveal">
+        <div class="section-header"><h2>Frequently Asked Questions</h2></div>
+        <div class="faq-wrap">
+            <div class="faq-item">
+                <div class="faq-q">What capital do I need? <span>+</span></div>
+                <div class="faq-a"><p>We recommend starting with $250+ for optimal risk management.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Is it really free? <span>+</span></div>
+                <div class="faq-a"><p>Yes, our service is sponsored by our broker partners.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">FXTRADING<span>VISION</span></div>
+                <p>Empowering traders globally with elite institutional data and psychological discipline.</p>
+            </div>
+            <div class="footer-col">
+                <h4>QUICK LINKS</h4>
+                <li>Home</li>
+                <li>Success Stories</li>
+                <li>FAQ</li>
+            </div>
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <li>Privacy Policy</li>
+                <li>Risk Warning</li>
+                <li>Disclaimer</li>
+            </div>
+            <div class="footer-col">
+                <h4>STAY UPDATED</h4>
+                <a href="#" class="btn-gold">TELEGRAM COMMUNITY</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal logic
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+
+        reveals.forEach(r => observer.observe(r));
+
+        // FAQ Logic
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const answer = item.querySelector('.faq-a');
+                const sign = item.querySelector('span');
+                const isOpen = answer.style.maxHeight !== '0px' && answer.style.maxHeight !== '';
+                
+                document.querySelectorAll('.faq-a').forEach(a => a.style.maxHeight = '0px');
+                document.querySelectorAll('.faq-q span').forEach(s => s.innerText = '+');
+
+                if(!isOpen) {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    sign.innerText = '-';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
